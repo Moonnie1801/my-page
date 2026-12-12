@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@moonn_1807 ✨</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --bg-glow-1: rgba(255, 77, 166, 0.24);
+      --bg-glow-2: rgba(123, 44, 191, 0.26);
+      --bg-glow-3: rgba(255, 133, 192, 0.18);
+      --bg-grad-1: #07020d;
+      --bg-grad-2: #14051f;
+      --bg-grad-3: #05010a;
+      --card-bg: rgba(16, 5, 24, 0.86);
+      --card-border: rgba(255, 117, 181, 0.45);
+      --card-shadow: rgba(255, 77, 166, 0.25);
+      --accent: #ff75b5;
+      --accent-bright: #ff9ecb;
+      --accent-dark: #ff4da6;
+      --frost-mist-1: rgba(255, 242, 250, 0.88);
+      --frost-mist-2: rgba(255, 130, 200, 0.65);
+      --frost-mist-3: rgba(215, 70, 165, 0.3);
+      --sub-color: #f5cce3;
+    }
+
+    body.theme-blue {
+      --bg-glow-1: rgba(56, 189, 248, 0.28);
+      --bg-glow-2: rgba(37, 99, 235, 0.28);
+      --bg-glow-3: rgba(125, 211, 252, 0.18);
+      --bg-grad-1: #030916;
+      --bg-grad-2: #071936;
+      --bg-grad-3: #02060f;
+      --card-bg: rgba(5, 16, 34, 0.87);
+      --card-border: rgba(96, 165, 250, 0.5);
+      --card-shadow: rgba(56, 189, 248, 0.28);
+      --accent: #60a5fa;
+      --accent-bright: #93c5fd;
+      --accent-dark: #2563eb;
+      --frost-mist-1: rgba(235, 249, 255, 0.9);
+      --frost-mist-2: rgba(96, 165, 250, 0.66);
+      --frost-mist-3: rgba(29, 78, 216, 0.3);
+      --sub-color: #cfe4ff;
+    }
+
+    body.theme-red {
+      --bg-glow-1: rgba(248, 113, 113, 0.28);
+      --bg-glow-2: rgba(185, 28, 28, 0.3);
+      --bg-glow-3: rgba(252, 165, 165, 0.18);
+      --bg-grad-1: #120204;
+      --bg-grad-2: #2b060b;
+      --bg-grad-3: #080102;
+      --card-bg: rgba(24, 5, 9, 0.88);
+      --card-border: rgba(248, 113, 113, 0.5);
+      --card-shadow: rgba(239, 68, 68, 0.3);
+      --accent: #f87171;
+      --accent-bright: #fca5a5;
+      --accent-dark: #dc2626;
+      --frost-mist-1: rgba(255, 236, 238, 0.88);
+      --frost-mist-2: rgba(248, 113, 113, 0.66);
+      --frost-mist-3: rgba(153, 27, 27, 0.32);
+      --sub-color: #ffd1d1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 14px;
+      color: #ffffff;
+      position: relative;
+      overflow-x: hidden;
+      background: var(--bg-grad-3);
+      transition: background 0.6s ease;
+    }
+
+    /* Fondo de galaxia oscura animada */
+    .galaxy-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 20% 25%, var(--bg-glow-1), transparent 45%),
+        radial-gradient(circle at 80% 20%, var(--bg-glow-2), transparent 48%),
+        radial-gradient(circle at 50% 80%, var(--bg-glow-3), transparent 55%),
+        linear-gradient(160deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 48%, var(--bg-grad-3) 100%);
+      background-size: 160% 160%;
+      animation: galaxyShift 18s ease-in-out infinite alternate;
+      pointer-events: none;
+      transition: background 0.6s ease;
+    }
+
+    @keyframes galaxyShift {
+      0% {
+        background-position: 0% 20%;
+        filter: hue-rotate(0deg);
+      }
+      50% {
+        background-position: 100% 60%;
+        filter: hue-rotate(8deg);
+      }
+      100% {
+        background-position: 20% 100%;
+        filter: hue-rotate(-6deg);
+      }
+    }
+
+    /* Destellos por toda la pantalla */
+    .all-sparkles {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .sparkle-item {
+      position: absolute;
+      color: var(--accent-bright);
+      text-shadow: 0 0 10px var(--accent-dark), 0 0 20px var(--card-shadow);
+      opacity: 0;
+      animation: sparkleTwinkle ease-in-out infinite;
+      transition: color 0.5s ease, text-shadow 0.5s ease;
+    }
+
+    @keyframes sparkleTwinkle {
+      0% {
+        transform: translate(0px, 12px) scale(0.55) rotate(0deg);
+        opacity: 0;
+      }
+      25% {
+        opacity: 0.95;
+      }
+      50% {
+        transform: translate(-10px, -8px) scale(1.25) rotate(90deg);
+        opacity: 1;
+      }
+      75% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translate(-22px, -26px) scale(0.65) rotate(180deg);
+        opacity: 0;
+      }
+    }
+
+    /* Animación de ritmo en el fondo */
+    .bg-rhythm-wave {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 145px;
+      z-index: 1;
+      pointer-events: none;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      padding: 0 8px;
+      gap: 3px;
+      opacity: 0.58;
+      mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 15%, rgba(0, 0, 0, 0.55) 65%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 15%, rgba(0, 0, 0, 0.55) 65%, transparent 100%);
+    }
+
+    .bg-wave-bar {
+      flex: 1;
+      max-width: 18px;
+      height: 6px;
+      border-radius: 999px 999px 0 0;
+      background: linear-gradient(180deg, #ffffff 0%, var(--accent-bright) 35%, var(--accent-dark) 80%, transparent 100%);
+      box-shadow: 0 0 16px var(--card-shadow);
+      transition: height 0.035s linear, background 0.5s ease, box-shadow 0.5s ease;
+      will-change: height;
+    }
+
+    /* Contenedor principal adaptable */
+    .card {
+      width: 100%;
+      max-width: 980px;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 30px;
+      padding: 30px 28px;
+      box-shadow: 0 0 38px var(--card-shadow), inset 0 0 20px rgba(255, 255, 255, 0.04);
+      animation: breezeCard 6.5s ease-in-out infinite;
+      position: relative;
+      z-index: 2;
+      overflow: visible;
+      display: grid;
+      grid-template-columns: minmax(290px, 0.88fr) minmax(490px, 1.55fr);
+      gap: 26px;
+      align-items: center;
+      transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    @keyframes breezeCard {
+      0%, 100% {
+        transform: translate(0px, 0px) rotate(0deg);
+      }
+      33% {
+        transform: translate(2px, -4px) rotate(0.35deg);
+      }
+      66% {
+        transform: translate(-2px, -2px) rotate(-0.35deg);
+      }
+    }
+
+    .left-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .avatar-frost-stage {
+      position: relative;
+      width: 168px;
+      height: 164px;
+      margin: 0 auto 6px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 14px;
+      overflow: visible;
+    }
+
+    .avatar-circle {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 26px var(--card-shadow);
+      z-index: 3;
+      transition: border-color 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    .frost-plume {
+      position: absolute;
+      border-radius: 44% 56% 52% 48% / 55% 42% 58% 45%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transition: background 0.5s ease;
+    }
+
+    .plume-back-main {
+      width: 146px;
+      height: 120px;
+      bottom: 28px;
+      left: 50%;
+      margin-left: -73px;
+      filter: blur(9px);
+      background:
+        radial-gradient(ellipse 70% 58% at 50% 60%, var(--frost-mist-1) 0%, var(--frost-mist-2) 50%, var(--frost-mist-3) 76%, transparent 90%);
+      animation: plumeBehindMain 4.4s ease-out infinite;
+    }
+
+    .plume-back-left {
+      width: 132px;
+      height: 116px;
+      bottom: 24px;
+      left: 8px;
+      filter: blur(10px);
+      background:
+        radial-gradient(circle at 45% 55%, var(--frost-mist-1) 0%, var(--frost-mist-2) 54%, transparent 84%);
+      animation: plumeBehindLeft 4.9s ease-out infinite 1.1s;
+    }
+
+    .plume-back-right {
+      width: 134px;
+      height: 118px;
+      bottom: 24px;
+      right: 8px;
+      filter: blur(10px);
+      background:
+        radial-gradient(circle at 55% 55%, var(--frost-mist-1) 0%, var(--frost-mist-2) 54%, transparent 84%);
+      animation: plumeBehindRight 5.2s ease-out infinite 2.2s;
+    }
+
+    .plume-back-high {
+      width: 158px;
+      height: 104px;
+      bottom: 54px;
+      left: 50%;
+      margin-left: -79px;
+      filter: blur(12px);
+      background:
+        radial-gradient(ellipse 76% 52% at 50% 62%, var(--frost-mist-1) 0%, var(--frost-mist-2) 52%, transparent 86%);
+      animation: plumeBehindHigh 3.9s ease-out infinite 0.6s;
+    }
+
+    @keyframes plumeBehindMain {
+      0% { transform: translate(0px, 12px) scale(0.75) rotate(0deg); opacity: 0; }
+      22% { opacity: 0.96; }
+      65% { opacity: 0.72; }
+      100% { transform: translate(-6px, -68px) scale(1.58) rotate(-14deg); opacity: 0; }
+    }
+
+    @keyframes plumeBehindLeft {
+      0% { transform: translate(8px, 10px) scale(0.75) rotate(0deg); opacity: 0; }
+      25% { opacity: 0.92; }
+      70% { opacity: 0.65; }
+      100% { transform: translate(-36px, -64px) scale(1.68) rotate(-26deg); opacity: 0; }
+    }
+
+    @keyframes plumeBehindRight {
+      0% { transform: translate(-8px, 10px) scale(0.75) rotate(0deg); opacity: 0; }
+      25% { opacity: 0.92; }
+      70% { opacity: 0.65; }
+      100% { transform: translate(36px, -66px) scale(1.7) rotate(26deg); opacity: 0; }
+    }
+
+    @keyframes plumeBehindHigh {
+      0% { transform: translate(0px, 8px) scale(0.8); opacity: 0; }
+      30% { opacity: 0.88; }
+      100% { transform: translate(4px, -58px) scale(1.52) rotate(10deg); opacity: 0; }
+    }
+
+    h1 {
+      font-size: clamp(1.3rem, 2.2vw, 1.55rem);
+      margin-bottom: 3px;
+      text-shadow: 0 0 12px var(--card-shadow);
+    }
+
+    .sub {
+      font-size: clamp(0.82rem, 1.5vw, 0.9rem);
+      color: var(--sub-color);
+      margin-bottom: 16px;
+      font-style: italic;
+      transition: color 0.5s ease;
+    }
+
+    /* Reproductor */
+    .player {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 11px;
+      text-align: left;
+      transition: border-color 0.5s ease;
+    }
+
+    .vinyl-wrap {
+      position: relative;
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+    }
+
+    .cover {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent-bright);
+      box-shadow: 0 0 12px var(--card-shadow);
+      animation: spinVinyl 7s linear infinite;
+      animation-play-state: paused;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 0.65rem;
+      color: var(--sub-color);
+      transition: border-color 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    .cover.playing {
+      animation-play-state: running;
+    }
+
+    .vinyl-wrap::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: var(--bg-grad-2);
+      border: 2px solid var(--accent-bright);
+      pointer-events: none;
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .track-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .track-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-artist {
+      font-size: 0.73rem;
+      color: var(--accent-bright);
+      margin-bottom: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 0.5s ease;
+    }
+
+    .bar-wrap {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-dark), var(--accent-bright));
+      transition: background 0.5s ease;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .ctrl-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--sub-color);
+      font-size: 0.74rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.5s ease;
+    }
+
+    .ctrl-btn:hover {
+      transform: scale(1.08);
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .play-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--accent-dark), var(--accent-bright));
+      color: #ffffff;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 14px var(--card-shadow);
+      transition: transform 0.2s ease, background 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.08);
+    }
+
+    /* Panel derecho de redes */
+    .right-panel {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 24px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .panel-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--sub-color);
+      opacity: 0.9;
+      text-align: left;
+      padding-left: 4px;
+    }
+
+    .links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      min-height: 60px;
+      padding: 12px 12px;
+      border-radius: 17px;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.84rem;
+      letter-spacing: 0.3px;
+      line-height: 1.38;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.11);
+      border-color: var(--accent-bright);
+      box-shadow: 0 0 16px var(--card-shadow);
+    }
+
+    .btn i {
+      color: var(--accent-bright);
+      font-size: 1rem;
+      flex-shrink: 0;
+      transition: color 0.5s ease;
+    }
+
+    .roblox-sq {
+      width: 14px;
+      height: 14px;
+      border: 3px solid var(--accent-bright);
+      transform: rotate(15deg);
+      border-radius: 2px;
+      display: inline-block;
+      flex-shrink: 0;
+      transition: border-color 0.5s ease;
+    }
+
+    /* Ajustes específicos para tablets y celulares */
+    @media (max-width: 860px) {
+      body {
+        align-items: flex-start;
+        padding: 18px 12px 36px;
+      }
+
+      .card {
+        max-width: 480px;
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 22px 16px;
+        border-radius: 24px;
+        animation: none;
+      }
+
+      .right-panel {
+        padding: 14px;
+        border-radius: 20px;
+      }
+
+      .links {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .btn {
+        min-height: 54px;
+        padding: 12px 14px;
+        font-size: 0.86rem;
+      }
+
+      .bg-rhythm-wave {
+        height: 100px;
+        opacity: 0.42;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .player {
+        padding: 9px;
+        gap: 8px;
+      }
+
+      .vinyl-wrap,
+      .cover {
+        width: 46px;
+        height: 46px;
+      }
+
+      .ctrl-btn {
+        width: 26px;
+        height: 26px;
+      }
+
+      .play-btn {
+        width: 34px;
+        height: 34px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="galaxy-bg"></div>
+  <div class="all-sparkles" id="allSparkles"></div>
+  <div class="bg-rhythm-wave" id="bgRhythmWave" aria-hidden="true"></div>
+
+  <main class="card">
+    <div class="left-panel">
+      <div class="avatar-frost-stage">
+        <span class="frost-plume plume-back-main"></span>
+        <span class="frost-plume plume-back-left"></span>
+        <span class="frost-plume plume-back-right"></span>
+        <span class="frost-plume plume-back-high"></span>
+        <div class="avatar-circle">
+          <img src="foto-perfil.jpg" alt="Foto de perfil" class="avatar" />
+        </div>
+      </div>
+
+      <h1>@moonn_1807</h1>
+      <p class="sub">The Moon is a beautiful, isn't it?</p>
+
+      <section class="player">
+        <div class="vinyl-wrap">
+          <img src="portada.jpg" alt="Portada" class="cover" id="coverDisc" />
+        </div>
+
+        <div class="track-info">
+          <div class="track-title" id="trackTitle">ANTIDOTE (slowed + reverb)</div>
+          <div class="track-artist" id="trackArtist">RJ Pasin; SAHXL</div>
+          <div class="bar-wrap" id="barWrap">
+            <div class="bar-fill" id="barFill"></div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button type="button" class="ctrl-btn" id="prevBtn" aria-label="Canción anterior">
+            <i class="fa-solid fa-backward-step"></i>
+          </button>
+          <button type="button" class="play-btn" id="playBtn" aria-label="Reproducir o pausar">
+            <i class="fa-solid fa-play" id="playIcon"></i>
+          </button>
+          <button type="button" class="ctrl-btn" id="nextBtn" aria-label="Siguiente canción">
+            <i class="fa-solid fa-forward-step"></i>
+          </button>
+        </div>
+
+        <audio id="audio" src="cancion.mp3" preload="metadata"></audio>
+      </section>
+    </div>
+
+    <div class="right-panel">
+      <div class="panel-label">Redes &amp; Perfiles</div>
+      <nav class="links">
+        <a href="https://open.spotify.com/user/31qmxhgye46vev4bpmf3vhygzhga?si=k1TyVXIETvK8PmJ0QuudGQ&utm_source=copy-link&sci=spotify%3Acard-config%3A5APtt32Ly43dLiuQicmQ1F" target="_blank" rel="noopener noreferrer" class="btn">
+          <i class="fa-brands fa-spotify"></i> Spotify ↻ ◁ II ▷ ↺
+        </a>
+        <a href="https://www.facebook.com/share/1LFPcj5xdZ/" target="_blank" rel="noopener noreferrer" class="btn">
+          <i class="fa-brands fa-facebook"></i> Facebook ≪•◦ ❈ ◦•≫
+        </a>
+        <a href="https://www.tiktok.com/@moonn_1807" target="_blank" rel="noopener noreferrer" class="btn">
+          <i class="fa-brands fa-tiktok"></i> TikTok 🪼⋆｡𖦹°🫧⋆.ೃ࿔*:･
+        </a>
+        <a href="https://www.threads.com/@moonn.0118" target="_blank" rel="noopener noreferrer" class="btn">
+          <i class="fa-brands fa-threads"></i> Threads ˗ˏˋ꒰ 🍒 ꒱
+        </a>
+        <a href="https://www.roblox.com/share?code=1f000a798224db45a5843d87ff65280b&type=Profile&source=ProfileShare&stamp=1797044273508" target="_blank" rel="noopener noreferrer" class="btn">
+          <span class="roblox-sq"></span> Roblox ..••°°°°••..
+        </a>
+        <a href="https://discordapp.com/users/1133223950785196182" target="_blank" rel="noopener noreferrer" class="btn">
+          <i class="fa-brands fa-discord"></i> Discord ༘˚⋆𐙚｡⋆𖦹.✧˚
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <script>
+    const playlist = [
+      {
+        title: "ANTIDOTE (slowed + reverb)",
+        artist: "RJ Pasin; SAHXL",
+        src: "cancion.mp3",
+        cover: "portada.jpg",
+        theme: "",
+        beatSpeed: 0.0095,
+        punch: 1.05
+      },
+      {
+        title: "VISION",
+        artist: "UdieNnx, HXVSAGE",
+        src: "vision.mp3",
+        cover: "vision.jpg",
+        theme: "theme-blue",
+        beatSpeed: 0.0125,
+        punch: 1.15
+      },
+      {
+        title: "Slave (SLOWED)",
+        artist: "Artista original",
+        src: "slave.mp3",
+        cover: "slave.jpg",
+        theme: "theme-red",
+        beatSpeed: 0.0088,
+        punch: 1.1
+      }
+    ];
+
+    let currentTrack = 0;
+    const audio = document.getElementById('audio');
+    const playBtn = document.getElementById('playBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const playIcon = document.getElementById('playIcon');
+    const coverDisc = document.getElementById('coverDisc');
+    const trackTitle = document.getElementById('trackTitle');
+    const trackArtist = document.getElementById('trackArtist');
+    const barFill = document.getElementById('barFill');
+    const barWrap = document.getElementById('barWrap');
+    const bgRhythmWave = document.getElementById('bgRhythmWave');
+
+    audio.volume = 1;
+
+    const isMobile = window.innerWidth <= 860;
+    const bgBarCount = isMobile ? 28 : 48;
+    const bgWaveBars = [];
+    for (let i = 0; i < bgBarCount; i++) {
+      const wb = document.createElement('span');
+      wb.className = 'bg-wave-bar';
+      bgRhythmWave.appendChild(wb);
+      bgWaveBars.push(wb);
+    }
+
+    function beatEnvelope(t, speed) {
+      const phase = (t * speed) % (Math.PI * 2);
+      const kick = Math.pow(Math.max(0, Math.sin(phase)), 3.2);
+      const snare = Math.pow(Math.max(0, Math.sin(phase * 2 + 0.8)), 4.0) * 0.65;
+      return Math.min(1, kick + snare * 0.55);
+    }
+
+    function animateBgWave(time) {
+      if (!audio.paused) {
+        const track = playlist[currentTrack] || playlist[0];
+        const pulse = beatEnvelope(time, track.beatSpeed);
+        const mid = (bgBarCount - 1) / 2;
+        const maxHeight = isMobile ? 76 : 135;
+
+        bgWaveBars.forEach((bar, idx) => {
+          const distFromCenter = Math.abs(idx - mid) / mid;
+          const centerBoost = 1.18 - distFromCenter * 0.42;
+          const bandRhythm = Math.pow(0.5 + 0.5 * Math.sin(time * (track.beatSpeed * 1.45) + idx * 0.68), 2.1);
+          const subGroove = 0.5 + 0.5 * Math.cos(time * (track.beatSpeed * 0.7) - idx * 0.33);
+          const intensity = (pulse * 0.55 + bandRhythm * 0.35 + subGroove * 0.15) * centerBoost * track.punch;
+          const h = Math.max(6, Math.min(maxHeight, Math.round(6 + intensity * (maxHeight - 25))));
+          bar.style.height = h + 'px';
+        });
+      } else {
+        bgWaveBars.forEach((bar) => {
+          bar.style.height = '6px';
+        });
+      }
+      requestAnimationFrame(animateBgWave);
+    }
+
+    requestAnimationFrame(animateBgWave);
+
+    function applyTheme(themeClass) {
+      document.body.classList.remove('theme-blue', 'theme-red');
+      if (themeClass) {
+        document.body.classList.add(themeClass);
+      }
+    }
+
+    function loadTrack(index, autoPlay = false) {
+      currentTrack = (index + playlist.length) % playlist.length;
+      const track = playlist[currentTrack];
+      trackTitle.textContent = track.title;
+      trackArtist.textContent = track.artist;
+      audio.src = track.src;
+      audio.load();
+      coverDisc.src = track.cover;
+      applyTheme(track.theme);
+      barFill.style.width = '0%';
+      if (autoPlay) {
+        audio.play().then(() => setPlayingUI(true)).catch(() => setPlayingUI(false));
+      } else {
+        setPlayingUI(false);
+      }
+    }
+
+    function setPlayingUI(isPlaying) {
+      if (isPlaying) {
+        playIcon.classList.remove('fa-play');
+        playIcon.classList.add('fa-pause');
+        coverDisc.classList.add('playing');
+      } else {
+        playIcon.classList.remove('fa-pause');
+        playIcon.classList.add('fa-play');
+        coverDisc.classList.remove('playing');
+      }
+    }
+
+    playBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().then(() => setPlayingUI(true)).catch(() => setPlayingUI(false));
+      } else {
+        audio.pause();
+        setPlayingUI(false);
+      }
+    });
+
+    prevBtn.addEventListener('click', () => {
+      loadTrack(currentTrack - 1, !audio.paused);
+    });
+
+    nextBtn.addEventListener('click', () => {
+      loadTrack(currentTrack + 1, !audio.paused);
+    });
+
+    audio.addEventListener('play', () => setPlayingUI(true));
+    audio.addEventListener('pause', () => setPlayingUI(false));
+    audio.addEventListener('ended', () => {
+      loadTrack(currentTrack + 1, true);
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      if (audio.duration) {
+        barFill.style.width = ((audio.currentTime / audio.duration) * 100) + '%';
+      }
+    });
+
+    barWrap.addEventListener('click', (e) => {
+      if (audio.duration) {
+        const rect = barWrap.getBoundingClientRect();
+        const pos = (e.clientX - rect.left) / rect.width;
+        audio.currentTime = pos * audio.duration;
+      }
+    });
+
+    const allSparkles = document.getElementById('allSparkles');
+    const starShapes = ['✦', '✧', '⋆', '·', '✶'];
+    const sparkleTotal = isMobile ? 35 : 65;
+    for (let i = 0; i < sparkleTotal; i++) {
+      const sp = document.createElement('span');
+      sp.className = 'sparkle-item';
+      sp.textContent = starShapes[i % starShapes.length];
+      sp.style.left = (Math.random() * 100) + '%';
+      sp.style.top = (Math.random() * 100) + '%';
+      sp.style.fontSize = (9 + Math.random() * 11) + 'px';
+      sp.style.animationDuration = (3.5 + Math.random() * 4.5) + 's';
+      sp.style.animationDelay = (Math.random() * 4.5) + 's';
+      allSparkles.appendChild(sp);
+    }
+  </script>
+</body>
+</html>
